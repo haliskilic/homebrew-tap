@@ -1,11 +1,11 @@
-# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.1.1); change it there.
+# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.2.0); change it there.
 class Ser2netweb < Formula
   include Language::Python::Virtualenv
 
   desc "Serial-to-network bridge with a web UI"
   homepage "https://github.com/haliskilic/ser2netweb"
-  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.1.1.tar.gz"
-  sha256 "22a4261d57b73fdd32c867e27473ea37d4b42485934f30351fff3e3818196f90"
+  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.2.0.tar.gz"
+  sha256 "505179ea417bbc844abd7ea0d9608cdbd19b9b3a7bd495ac183df4e1ba097edc"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -22,8 +22,8 @@ class Ser2netweb < Formula
   end
 
   resource "authlib" do
-    url "https://files.pythonhosted.org/packages/04/96/6e7ed72bb49762a9b65d51c4cb235d793f0485cd8d6f7e9404ce955a4808/authlib-1.9.5.tar.gz"
-    sha256 "3f031d5e9b6486089e91e8f7f1b68f36275f3151c66460d650fc90d420545fd7"
+    url "https://files.pythonhosted.org/packages/a9/7c/e1963d10d1d7203ca913a20e377893ec27489db27f5115f25ff50ef7b5bd/authlib-1.9.10.tar.gz"
+    sha256 "f7453c4a3f5975f94cc55223c4d48ff9c7d8d3b4e3d727ed2549edaeb9b85d50"
   end
 
   resource "click" do
@@ -136,10 +136,12 @@ class Ser2netweb < Formula
   end
 
   test do
-    assert_equal "ser2netweb 3.1.1", shell_output("#{bin}/ser2netweb --version").strip
+    assert_equal "ser2netweb 3.2.0", shell_output("#{bin}/ser2netweb --version").strip
     about = shell_output("#{bin}/ser2netweb --about")
     assert_match "Build: Homebrew formula", about
-    refute_match(/not installed|failed to import/, about)
+    refute_match(/failed to import/, about)
+    # every component is there, but the CAN buses' (LEFT_OUT)
+    refute_match(/^  (?!(?:python-can|cantools) )\S+ +not installed/, about)
 
     port = free_port
     env = { "SER2NETWEB_BIND_IP" => "127.0.0.1", "SER2NETWEB_PORT" => port.to_s }
