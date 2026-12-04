@@ -49,7 +49,7 @@ jobs:
           WANTED: ${{ inputs.tag }}
         run: |
           tag=${WANTED:-$(gh release view -R "$UPSTREAM" --json tagName --jq .tagName)}  # never a pre-release
-          if ! printf '%s' "$tag" | grep -Eqx 'v[0-9]+\.[0-9]+\.[0-9]+'; then
+          if ! grep -Eqx 'v[0-9]+\.[0-9]+\.[0-9]+' <<<"$tag"; then
             echo "::error::$tag is not a release tag (vX.Y.Z)"; exit 1
           fi
           current=$(sed -n 's|^  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/\(v[^"]*\)\.tar\.gz"$|\1|p' Formula/ser2netweb.rb)
