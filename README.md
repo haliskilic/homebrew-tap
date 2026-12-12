@@ -25,7 +25,9 @@ ports' group (`sudo usermod -aG dialout "$USER"`, `uucp` on Arch); on macOS the 
 
 The formula builds ser2netweb from the release's source and installs it with the Python
 packages it needs (also those of MQTT, LDAP, OIDC and certificates) in a virtual
-environment of `python@3.14`; `cryptography` comes from Homebrew's formula.
+environment of Homebrew's Python: the `python@3.x` formula it depends on, the newest
+Python ser2netweb's CI requires (`python@3.15` from the release after 3.5.0, which still
+uses `python@3.14`); `cryptography` comes from Homebrew's formula.
 
 ## Maintenance
 
