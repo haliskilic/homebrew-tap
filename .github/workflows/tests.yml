@@ -50,15 +50,36 @@ jobs:
           TAP: ${{ steps.brew.outputs.tap-name }}
         run: brew test --verbose "$TAP/ser2netweb"
       - name: The virtual environment's packages agree (pip check)
+        # With the pip of the Python the formula depends on (its depends_on "python@3.x",
+        # which make_formula.py moves to the newest Python ser2netweb's CI requires), read
+        # from the formula, not written here: a Python that isn't there, or a pip that fails,
+        # is an error, never an empty answer taken for a clean one.
         # (Homebrew's virtual environment carries wheel, a build tool, without its own
         # dependency packaging: not something ser2netweb runs, so that line is let through)
+        env:
+          TAP: ${{ steps.brew.outputs.tap-name }}
         run: |
-          python=$(brew --prefix python@3.14)/bin/python3.14
-          out=$("$python" -m pip --python "$(brew --prefix ser2netweb)/libexec/bin/python" check) || true
+          formula=$(brew formula "$TAP/ser2netweb")
+          py=$(sed -n 's/^ *depends_on "\(python@3\.[0-9][0-9]*\)".*/\1/p' "$formula")
+          [ "$(printf '%s\n' "$py" | grep -c .)" = 1 ] || {
+            echo "::error::$formula: no single depends_on \"python@3.x\" (found: ${py:-none})"; exit 1; }
+          python=$(brew --prefix "$py")/bin/python${py#python@}
+          venv=$(brew --prefix ser2netweb)/libexec/bin/python
+          for exe in "$python" "$venv"; do
+            [ -x "$exe" ] || { echo "::error::$exe is missing (the formula depends on $py)"; exit 1; }
+          done
+          echo "pip check with $py: $python"
+          status=0
+          out=$("$python" -m pip --python "$venv" check 2>&1) || status=$?
           echo "$out"
           bad=$(echo "$out" | grep -v -e '^No broken requirements found' \
                   -e '^wheel [0-9.]* requires packaging, which is not installed\.$' || true)
           [ -z "$bad" ] || { echo "::error::pip check: $bad"; exit 1; }
+          # (pip check exits 1 for what it lists - the line let through above; any other
+          # status, or no answer at all, is pip failing)
+          if [ -z "$out" ] || [ "$status" -gt 1 ]; then
+            echo "::error::pip check failed (exit $status)"; exit 1
+          fi
       - name: brew audit --strict --online
         env:
           TAP: ${{ steps.brew.outputs.tap-name }}
