@@ -1,11 +1,11 @@
-# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.5.0); change it there.
+# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.6.0); change it there.
 class Ser2netweb < Formula
   include Language::Python::Virtualenv
 
   desc "Serial-to-network bridge with a web UI"
   homepage "https://github.com/haliskilic/ser2netweb"
-  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.5.0.tar.gz"
-  sha256 "ab6c59292233d812b4b3a200eb62d3e4bdc64b33dc8ad7faafe6b5bbe3d26546"
+  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.6.0.tar.gz"
+  sha256 "3b0efe99790cedfe9e0bee73bf4e68fd2a97e896a72291a69a3c5868631de53e"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -14,7 +14,7 @@ class Ser2netweb < Formula
   end
 
   depends_on "cryptography" => :no_linkage
-  depends_on "python@3.14"
+  depends_on "python@3.15"
 
   resource "anyio" do
     url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
@@ -133,15 +133,18 @@ class Ser2netweb < Formula
     environment_variables SER2NETWEB_LOG_STDOUT: "off"
     log_path var/"log/ser2netweb.log"
     error_log_path var/"log/ser2netweb.log"
+    # (launchd's ExitTimeOut, systemd's TimeoutStopSec: a stop is usually done in seconds,
+    # longer only while a bootloader job saves or power-on requests wait)
+    stop_timeout 180
   end
 
   test do
-    assert_equal "ser2netweb 3.5.0", shell_output("#{bin}/ser2netweb --version").strip
+    assert_equal "ser2netweb 3.6.0", shell_output("#{bin}/ser2netweb --version").strip
     about = shell_output("#{bin}/ser2netweb --about")
     assert_match "Build: Homebrew formula", about
     refute_match(/failed to import/, about)
-    # every component is there, but the CAN buses' (LEFT_OUT)
-    refute_match(/^  (?!(?:python-can|cantools) )\S+ +not installed/, about)
+    # every component is there, but the CAN buses' and the archive destinations' (LEFT_OUT)
+    refute_match(/^  (?!(?:python-can|cantools|asyncssh|bcrypt|smbprotocol) )\S+ +not installed/, about)
 
     port = free_port
     env = { "SER2NETWEB_BIND_IP" => "127.0.0.1", "SER2NETWEB_PORT" => port.to_s }
