@@ -1,11 +1,11 @@
-# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.6.0); change it there.
+# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.6.1); change it there.
 class Ser2netweb < Formula
   include Language::Python::Virtualenv
 
   desc "Serial-to-network bridge with a web UI"
   homepage "https://github.com/haliskilic/ser2netweb"
-  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.6.0.tar.gz"
-  sha256 "3b0efe99790cedfe9e0bee73bf4e68fd2a97e896a72291a69a3c5868631de53e"
+  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.6.1.tar.gz"
+  sha256 "226506da3bd392c502c35b1fc10c2ce0a1c04dac66999282edb4b47bb0504a3d"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -19,6 +19,11 @@ class Ser2netweb < Formula
   resource "anyio" do
     url "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz"
     sha256 "59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb"
+  end
+
+  resource "asyncssh" do
+    url "https://files.pythonhosted.org/packages/53/e6/34d6b8007ed5a39d234ca39494ef54facaa63ac9f4a613fe2add9e6c83d0/asyncssh-2.24.2.tar.gz"
+    sha256 "d55e313d66717a697d940f55adf5eeef7d740b4b7d177fe004212ee98e337bef"
   end
 
   resource "authlib" do
@@ -86,9 +91,19 @@ class Ser2netweb < Formula
     sha256 "fd52643380406739d777014b0aea0873d756b542eb62f7556567239cec007115"
   end
 
+  resource "pyspnego" do
+    url "https://files.pythonhosted.org/packages/3c/4c/c4ff977e02029edc19632674b83a0ca34309984a32cb105f3e85847e0dad/pyspnego-0.13.0.tar.gz"
+    sha256 "3ceefba404f1e861d0bc5b1c4ab650a02d05c74fddcdc260d424eabf2e351ffa"
+  end
+
   resource "python-multipart" do
     url "https://files.pythonhosted.org/packages/9f/b7/15b905f6142a9a8a68f66900788da1a32e4d4254452783b37ad1eccb0506/python_multipart-0.0.33.tar.gz"
     sha256 "b8112424a6abd162ec08d390565dd113ad699f2fe6fef3c987b8bbcbfe9e390d"
+  end
+
+  resource "smbprotocol" do
+    url "https://files.pythonhosted.org/packages/0e/ff/1a86a76423210bc9558e6ea978c576b13da448644401f16ee2260d4d3316/smbprotocol-1.17.0.tar.gz"
+    sha256 "bcc27edfff7d727a7eb30424138766e1ee216ae2ffc1af03dab0448f29c4731c"
   end
 
   resource "starlette" do
@@ -139,12 +154,12 @@ class Ser2netweb < Formula
   end
 
   test do
-    assert_equal "ser2netweb 3.6.0", shell_output("#{bin}/ser2netweb --version").strip
+    assert_equal "ser2netweb 3.6.1", shell_output("#{bin}/ser2netweb --version").strip
     about = shell_output("#{bin}/ser2netweb --about")
     assert_match "Build: Homebrew formula", about
     refute_match(/failed to import/, about)
-    # every component is there, but the CAN buses' and the archive destinations' (LEFT_OUT)
-    refute_match(/^  (?!(?:python-can|cantools|asyncssh|bcrypt|smbprotocol) )\S+ +not installed/, about)
+    # every component is there, except the CAN buses' and bcrypt (LEFT_OUT)
+    refute_match(/^  (?!(?:python-can|cantools|bcrypt) )\S+ +not installed/, about)
 
     port = free_port
     env = { "SER2NETWEB_BIND_IP" => "127.0.0.1", "SER2NETWEB_PORT" => port.to_s }
