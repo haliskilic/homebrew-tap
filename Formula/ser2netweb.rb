@@ -1,11 +1,11 @@
-# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.6.1); change it there.
+# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.7.0); change it there.
 class Ser2netweb < Formula
   include Language::Python::Virtualenv
 
   desc "Serial-to-network bridge with a web UI"
   homepage "https://github.com/haliskilic/ser2netweb"
-  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.6.1.tar.gz"
-  sha256 "226506da3bd392c502c35b1fc10c2ce0a1c04dac66999282edb4b47bb0504a3d"
+  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.7.0.tar.gz"
+  sha256 "361913615f97005c30f18e85a262c9cf50011ba4175c571484fd3782e000b71f"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -42,8 +42,8 @@ class Ser2netweb < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-    sha256 "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "jinja2" do
@@ -154,7 +154,7 @@ class Ser2netweb < Formula
   end
 
   test do
-    assert_equal "ser2netweb 3.6.1", shell_output("#{bin}/ser2netweb --version").strip
+    assert_equal "ser2netweb 3.7.0", shell_output("#{bin}/ser2netweb --version").strip
     about = shell_output("#{bin}/ser2netweb --about")
     assert_match "Build: Homebrew formula", about
     refute_match(/failed to import/, about)
