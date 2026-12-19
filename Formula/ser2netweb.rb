@@ -1,11 +1,11 @@
-# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.7.1); change it there.
+# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.7.2); change it there.
 class Ser2netweb < Formula
   include Language::Python::Virtualenv
 
   desc "Serial-to-network bridge with a web UI"
   homepage "https://github.com/haliskilic/ser2netweb"
-  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.7.1.tar.gz"
-  sha256 "58d8e4f89206bfdad4ad1aa27e67f6ac5e0267ecd533fbff9daef5dfd450e819"
+  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.7.2.tar.gz"
+  sha256 "58f3be21f13955f1515f9879379fe43965db03c1c117679d47dd66bd604ce1c5"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -154,7 +154,7 @@ class Ser2netweb < Formula
   end
 
   test do
-    assert_equal "ser2netweb 3.7.1", shell_output("#{bin}/ser2netweb --version").strip
+    assert_equal "ser2netweb 3.7.2", shell_output("#{bin}/ser2netweb --version").strip
     about = shell_output("#{bin}/ser2netweb --about")
     assert_match "Build: Homebrew formula", about
     refute_match(/failed to import/, about)
