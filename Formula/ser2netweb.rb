@@ -1,11 +1,11 @@
-# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.11.0); change it there.
+# Made by packaging/homebrew/make_formula.py of haliskilic/ser2netweb (v3.12.0); change it there.
 class Ser2netweb < Formula
   include Language::Python::Virtualenv
 
   desc "Serial-to-network bridge with a web UI"
   homepage "https://github.com/haliskilic/ser2netweb"
-  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.11.0.tar.gz"
-  sha256 "92180d5d13008e6fac879dfb850b542d20fbf3ac54e401f04c35315094dcc001"
+  url "https://github.com/haliskilic/ser2netweb/archive/refs/tags/v3.12.0.tar.gz"
+  sha256 "67c30cd7a7b0c732cdda5838fe57308cef44cb3af6bf0aea8bd81ce363ff4c74"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -22,13 +22,13 @@ class Ser2netweb < Formula
   end
 
   resource "asyncssh" do
-    url "https://files.pythonhosted.org/packages/53/e6/34d6b8007ed5a39d234ca39494ef54facaa63ac9f4a613fe2add9e6c83d0/asyncssh-2.24.2.tar.gz"
-    sha256 "d55e313d66717a697d940f55adf5eeef7d740b4b7d177fe004212ee98e337bef"
+    url "https://files.pythonhosted.org/packages/35/55/ba64918fc974ebd7c835d5e8ad9ddb34dd829e7269ef1ec0fdee36949700/asyncssh-2.25.0.tar.gz"
+    sha256 "361d3021960ad426a9fca3d2f07d3afbced6f4aa7d29f3c8148ac829a4fdb789"
   end
 
   resource "authlib" do
-    url "https://files.pythonhosted.org/packages/fe/90/66bac4268b50e1c8add4ee9a3173aaf978d211c882db059feaa3cb3d7f3b/authlib-1.9.11.tar.gz"
-    sha256 "be5949a75d1b6c561098f2d4c79bba58ccfd162efdf94848331378c75de99636"
+    url "https://files.pythonhosted.org/packages/80/71/c9c93ab116069720d99643768e7099ad47b2792c95abf0be47be1f228e93/authlib-1.9.12.tar.gz"
+    sha256 "b963a6dec9d0412ec1566432083d2772c7b06e6fc617192043381a031386b44e"
   end
 
   resource "click" do
@@ -154,7 +154,7 @@ class Ser2netweb < Formula
   end
 
   test do
-    assert_equal "ser2netweb 3.11.0", shell_output("#{bin}/ser2netweb --version").strip
+    assert_equal "ser2netweb 3.12.0", shell_output("#{bin}/ser2netweb --version").strip
     about = shell_output("#{bin}/ser2netweb --about")
     assert_match "Build: Homebrew formula", about
     refute_match(/failed to import/, about)
